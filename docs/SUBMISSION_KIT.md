@@ -1,9 +1,9 @@
 # medRxiv submission kit (you submit personally: submission is your attestation)
 
-**Only after** `VERIFY_CHECKLIST.md` is complete and the DRAFT stamps are removed.
+Author verification completed 30 December 2026; final build of version 1.0.
 
 ## Files
-- Manuscript PDF: `paper/housing_asthma_article.pdf` (final build, no DRAFT header)
+- Manuscript PDF: `paper/housing_asthma_article.pdf` (version 1.0)
 - Supplementary: `docs/STROBE_checklist.md` (export to PDF), registered plan `docs/PAP.pdf`
 - Optional: LaTeX source zip
 

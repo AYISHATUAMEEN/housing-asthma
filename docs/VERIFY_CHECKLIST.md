@@ -22,4 +22,4 @@ Tick each item yourself. Nothing goes to medRxiv, Zenodo or a journal until you 
 ## Prose
 - [ ] Revise any passage that does not read in your own voice.
 
-When done, tell Claude "verified". Claude then removes the DRAFT stamps (`code/07_figures.py --final`, `\draftfalse`), rebuilds, runs the publication gate, archives the release on Zenodo, and finalizes the medRxiv kit.
+Completed: the author confirmed verification on 30 December 2026. Claude then removed the draft markings (`code/07_figures.py --final`), rebuilt, runs the publication gate, archives the release on Zenodo, and finalizes the medRxiv kit.
