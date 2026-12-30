@@ -10,4 +10,9 @@ authors:
     given-names: Ayishatu
     orcid: "https://orcid.org/0009-0009-9386-2526"
     affiliation: "Independent Researcher, Hartford, Connecticut, USA"
+doi: "10.5281/zenodo.25783966"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25783965"
+    description: "Concept DOI (all versions)"
 repository-code: "https://github.com/AYISHATUAMEEN/housing-asthma"

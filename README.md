@@ -1,6 +1,6 @@
 # Housing Deficiencies and Asthma among Assisted and Unassisted Renters
 
-**Status:** version 1.0 (30 December 2026), verified by the author. Plan registered on OSF (https://osf.io/am69u, doi:10.17605/OSF.IO/AM69U); confirmatory results in `output/`; preprint in `paper/`; one post-registration code correction in `docs/DEVIATIONS.md`.
+**Status:** version 1.0 (30 December 2026), verified by the author. Plan registered on OSF (https://osf.io/am69u, doi:10.17605/OSF.IO/AM69U); confirmatory results in `output/`; preprint in `paper/`; one post-registration code correction in `docs/DEVIATIONS.md`. Archived on Zenodo: doi:10.5281/zenodo.25783966 (all versions: doi:10.5281/zenodo.25783965).
 
 Pre-registered secondary analysis of the 2011 and 2015 American Housing Survey (AHS) Healthy Homes items and of HUD physical inspection scores linked to CDC PLACES tract asthma estimates. Author: Ayishatu Ameen (ORCID 0009-0009-9386-2526), Independent Researcher, Hartford, Connecticut.
 
@@ -32,6 +32,9 @@ Python 3.11+, numpy, pandas, scipy, statsmodels, pyarrow.
 
 ## Documents
 `docs/PAP.md` / `PAP.pdf` (pre-analysis plan), `docs/OSF_FORM_TEXT.md` (registration text), `docs/OSF_GUIDE.md`, `docs/BUILD_SPEC.md`, `docs/DEVIATIONS.md`, `docs/STROBE_checklist.md`, `docs/VERIFY_CHECKLIST.md`, `docs/SUBMISSION_KIT.md`. Paper: `paper/housing_asthma_article.pdf`.
+
+## Citation
+Ameen, A. (2026). *Housing Deficiencies and Asthma among Assisted and Unassisted Renters: Evidence from the American Housing Survey Healthy Homes Module* (Preprint, Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.25783966
 
 ## License
 Code MIT (LICENSE). Derived data and documents CC BY 4.0. Source data are public (Census Bureau, CDC) or CC BY 4.0 (AHCP).

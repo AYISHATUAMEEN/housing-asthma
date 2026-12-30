@@ -21,7 +21,7 @@ Author verification completed 30 December 2026; final build of version 1.0.
 - Informed consent: not applicable (public de-identified data).
 - Clinical trial: not applicable.
 - Reporting guideline: STROBE (checklist uploaded).
-- Data availability: all data are public (AHS PUFs from the Census Bureau; AHCP v1.0 doi:10.5281/zenodo.23200319; CDC PLACES and SVI); code at https://github.com/AYISHATUAMEEN/housing-asthma (Zenodo DOI to be added after archiving).
+- Data availability: all data are public (AHS PUFs from the Census Bureau; AHCP v1.0 doi:10.5281/zenodo.23200319; CDC PLACES and SVI); code and replication package at https://github.com/AYISHATUAMEEN/housing-asthma, archived at doi:10.5281/zenodo.25783966.
 - Pre-registration: OSF, https://osf.io/am69u, doi:10.17605/OSF.IO/AM69U.
 
 ## Steps
