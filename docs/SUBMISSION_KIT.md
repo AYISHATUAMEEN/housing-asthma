@@ -1,5 +1,7 @@
 # medRxiv submission kit (you submit personally: submission is your attestation)
 
+**Status (30 December 2026): medRxiv submission skipped by the author.** The preprint is archived on Zenodo (doi:10.5281/zenodo.25783966), which serves as the public preprint. medRxiv does not post manuscripts already posted elsewhere, so this kit is kept for reference only. Next venue: direct journal submission (check that the journal accepts previously posted preprints).
+
 Author verification completed 30 December 2026; final build of version 1.0.
 
 ## Files
