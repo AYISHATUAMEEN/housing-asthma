@@ -1,0 +1,300 @@
+% Two-column technical article (preprint edition). Every result is a macro from numbers.tex or a table from tables/,
+% written by code/06_paper_numbers.py from output/*.json. Build: pdflatex housing_asthma_article (twice).
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{utopia}
+\usepackage[letterpaper,left=0.68in,right=0.68in,top=0.85in,bottom=0.9in,columnsep=0.22in,headsep=0.3in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,array,multirow,enumitem,xcolor,url}
+\usepackage[font=footnotesize]{caption}
+\usepackage{titlesec,fancyhdr,microtype,cite,stfloats}
+\usepackage[hidelinks]{hyperref}
+\input{numbers.tex}
+\newif\ifdraft\drafttrue   % set \draftfalse after the author's verification
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\ifdraft DRAFT PREPRINT, NOT YET VERIFIED BY THE AUTHOR, DECEMBER 2026\else PREPRINT, 2027\fi}\fancyhead[R]{\scriptsize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection-\Alph{subsection}}
+\titleformat{\section}{\centering\normalsize\scshape}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\itshape}{\Alph{subsection}.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{0.8ex}
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[table]{name=TABLE,labelsep=newline,textfont=sc,justification=centering,skip=4pt}
+\captionsetup[figure]{name=Fig.,labelsep=period,justification=justified,singlelinecheck=false,skip=4pt}
+\newcommand{\runhead}[1]{\par\vspace{0.35ex}\noindent\textbf{#1}\hspace{0.35em}}
+\newcommand{\col}[1]{\texttt{\small #1}}
+\newcommand{\appsection}[2]{\par\vspace{2.2ex}\begin{center}\textsc{Appendix #1}\\\textsc{#2}\end{center}\vspace{0.6ex}}
+\newcommand{\tabnote}[1]{\par\vspace{0.4ex}{\scriptsize\raggedright #1\par}}
+\setlength{\parindent}{1em}
+\setlist{leftmargin=1.6em,itemsep=0.25ex,topsep=0.5ex}
+\sloppy\raggedbottom
+
+\begin{document}
+\twocolumn[
+\begin{center}
+{\fontsize{20}{24}\selectfont Housing Deficiencies and Asthma among Assisted and Unassisted Renters: Evidence from the American Housing Survey Healthy Homes Module\par}
+\vspace{1.2ex}
+{\large Ayishatu Ameen\par}
+\vspace{3.2ex}
+\end{center}
+]
+
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{A. Ameen is an independent researcher in Hartford, Connecticut, USA (e-mail: ameenayishatu4@gmail.com; ORCID: 0009-0009-9386-2526).}
+\footnotetext{Pre-analysis plan registered on the Open Science Framework on \regDate{} (\url{https://\osfUrl}; doi:\osfDoi). Code, outputs and commit history: \url{https://github.com/AYISHATUAMEEN/housing-asthma}. Property data: \url{https://doi.org/10.5281/zenodo.23200319}. This work received no external funding.}
+\endgroup
+
+\noindent\textbf{\textit{Abstract}---Cockroaches, rodents, dampness, mold and tobacco smoke are established asthma triggers, and all are features of housing. The Department of Housing and Urban Development (HUD) assisted about 4.5 million U.S. rental units in 2015, and it inspects the properties it subsidizes. We report a pre-registered secondary analysis of two questions. First, using the 2011 and 2015 American Housing Survey (\nRent{} renter households), with assistance status taken from HUD administrative records, we compare exposure to asthma triggers between households in HUD project-based housing, voucher households and unassisted renters. Second, linking \nProp{} HUD-inspected properties to Centers for Disease Control and Prevention (CDC) PLACES tract estimates, we ask whether properties that fail inspection are located where adult asthma is more common. After adjustment for income, race and ethnicity, household composition, building size and age, and region, project-based households were \adjRoachP{} percentage points (95\% CI \adjRoachPLo{} to \adjRoachPHi) more likely to report cockroaches (Holm $p$=\holmRoachP), with smaller, non-significant excesses of rodents (\adjRodentP) and mold (\adjMoldP) and fewer outside leaks (\adjLeakOutP). Voucher households did not differ from unassisted renters on any of the five core triggers. Indoor smoking was more common in both assisted groups, and smoke entering from elsewhere in the building was more common in project-based housing (\adjIncursionP{} points), with a borderline excess for voucher households. Child asthma was reported in \prevChildAsthmaV\% of voucher, \prevChildAsthmaP\% of project-based and \prevChildAsthmaU\% of unassisted households with children aged 5 to 17 (adjusted differences \adjChildAsthmaV{} and \adjChildAsthmaP{} points), and each additional trigger in the home was associated with \trigChild{} points higher prevalence. Within counties, properties whose latest inspection failed were in tracts with \plBtwo{} percentage points higher adult asthma prevalence (95\% CI \plBtwoLo{} to \plBtwoHi), a gradient that declined monotonically with score and persisted, attenuated to \plBthree, after adjustment for tract poverty and minority share. Assisted renters, particularly in project-based housing, live with more pests and smoke than comparable unassisted renters, and the properties in the worst physical condition are concentrated where asthma burden is already high.}
+
+\vspace{1.0ex}
+\noindent\textbf{\textit{Index Terms}---Asthma, housing quality, assisted housing, public housing, Housing Choice Voucher, indoor allergens, environmental tobacco smoke, American Housing Survey, CDC PLACES, physical inspection, pre-registration.}
+
+\section{Introduction}
+Asthma affects children and adults unevenly, and much of the unevenness is housing. Cockroach and mouse allergens, dampness and mold, and tobacco smoke are each associated with the onset or exacerbation of asthma~\cite{iom2000,iom2004,rosenstreich1997,fisk2007}, and each is a property of the dwelling rather than only of its occupants~\cite{krieger2002}. Low-income renters live disproportionately in older multifamily buildings where pests move between units and smoke drifts through shared walls.
+
+About 4.5 million U.S. rental units are assisted by HUD~\cite{eggers2019}. Households in public housing and privately owned project-based Section 8 properties live in buildings HUD subsidizes and inspects; voucher households rent in the private market, subject to inspection of the unit they choose. Whether assistance is associated with better or worse exposure to asthma triggers is not obvious. Inspection standards, maintenance requirements and, from 2018, the smoke-free rule for public housing~\cite{fr2016smoke} could reduce exposure. Age of stock, building size, concentrated poverty and deferred capital needs could increase it.
+
+This paper asks two questions. The first concerns residents: do HUD-assisted renters face different exposure to asthma triggers than comparable unassisted renters, and does child asthma differ with assistance status and with the number of triggers at home? We use the Healthy Homes items of the 2011 and 2015 American Housing Survey (AHS), the only national surveys that combine detailed trigger items, child asthma and HUD-assistance status derived from administrative records~\cite{censusoversample}. The second concerns places: are the HUD properties in the worst physical condition located where asthma burden is already high? We link the latest HUD physical inspection score of each property, from the Assisted Housing Condition Panel (AHCP)~\cite{ahcp}, to CDC PLACES tract estimates of adult asthma~\cite{greenlund2022}.
+
+The analysis was registered on the Open Science Framework before any outcome was examined~\cite{osfplan}. The confirmatory scripts refused to run until the registration record existed, and the public commit history records the order of plan, registration and results.
+
+Our contributions are:
+\begin{itemize}
+\item \textbf{A national, pre-registered comparison of trigger exposure by HUD program,} using administrative assistance status, survey replicate-weight inference and a multiplicity-controlled primary family.
+\item \textbf{Evidence linking triggers to child asthma in the same households,} with a dose--response relationship across the number of triggers.
+\item \textbf{A property-level geography of condition and asthma burden:} within counties, failing HUD properties sit in higher-asthma tracts, with a gradient across the full score range.
+\item \textbf{An open replication package,} including harmonized 2011--2015 AHS trigger definitions and estimation code validated against standard software and by simulation.
+\end{itemize}
+
+\section{Background and Related Work}
+\runhead{Housing triggers and asthma.} A consensus review by the Institute of Medicine found sufficient evidence of a causal relationship between cockroach allergen and asthma exacerbation, and between environmental tobacco smoke and exacerbation in preschool children~\cite{iom2000}; a later review found sufficient evidence of an association between damp indoor environments and asthma symptoms~\cite{iom2004}. Among inner-city children with asthma, the combination of cockroach sensitization and high bedroom allergen exposure was associated with more hospitalizations and unscheduled visits~\cite{rosenstreich1997}. Meta-analysis associates dampness and mold with increases of about 30 to 50 percent in respiratory and asthma-related outcomes~\cite{fisk2007}.
+
+\runhead{The AHS as a source on housing and asthma.} Using the 2011 AHS, Hughes et al.\ found that racial disparities in pediatric asthma diagnosis and emergency visits were partly explained by material hardship and home ownership, with poor housing quality strongly associated with asthma morbidity~\cite{hughes2017}. HUD analysts have compared musty smells, mold and moisture in the 2015 AHS with the American Healthy Homes Survey~\cite{helms2021}. Neither study compares assisted and unassisted renters.
+
+\runhead{Assisted housing and health.} Surveys of public housing residents report poorer self-rated health and more smoking than other urban residents~\cite{digenis2008}. Linkages of national health surveys to HUD records find that adults currently in public and multifamily housing report better health than those about to enter it~\cite{fenelon2017}, and that assistance is associated with lower uninsurance and unmet need~\cite{simon2017}. These studies concern health status and access, not the housing exposures through which assistance might act. At the population level, individual race, ethnicity and income rather than urban or poor-neighborhood residence predict asthma~\cite{keet2015}, which makes it important to compare households of similar income and composition.
+
+\runhead{HUD physical inspections.} HUD scores each inspected property from 0 to 100; scores below 60 fail. The National Standards for the Physical Inspection of Real Estate (NSPIRE), which replaced the Uniform Physical Condition Standards from 2023, explicitly include mold, pests and moisture among health and safety deficiencies~\cite{fr2023nspire}. AHCP reconstructs inspection histories from HUD's published score files and assigns census tracts~\cite{ahcp}; a companion study uses the same data to estimate the effect of inspection frequency~\cite{ameen2026rd}.
+
+\section{Data}
+\subsection{American Housing Survey}
+The AHS is a HUD-sponsored household survey conducted by the Census Bureau. We use the 2011 national public use file (version 3.0) and the 2015 national file (version 3.1). The 2015 sample was newly drawn, so the two samples are independent. Both include an oversample of HUD-assisted units, and both identify HUD assistance by matching AHS addresses to HUD administrative records~\cite{censusoversample}. Our unit is the occupied, interviewed renter household: \nRentEleven{} households in 2011 and \nRentFifteen{} in 2015, representing \wRentEleven{} and \wRentFifteen{} million renter households.
+
+\subsection{Assistance status}
+In 2011 the administrative variable distinguishes public housing, privately owned subsidized (project-based) housing, vouchers and no assistance. For confidentiality, the 2015 file combines public housing and project-based assistance. We therefore use three groups throughout: HUD project-based (public housing or privately owned project-based; \nP{} households), Housing Choice Voucher (\nV), and unassisted renters (\nU), the reference group. Weighted, the assisted groups total \wAssistEleven{} million households in 2011 and \wAssistFifteen{} million in 2015, consistent with HUD's count of about 4.5 million assisted units~\cite{eggers2019}. Table~\ref{tab:sample} describes the groups.
+
+\begin{table}[t]
+\caption{Characteristics of Renter Households by HUD Assistance Status, AHS 2011 and 2015 (Weighted Percent)}
+\label{tab:sample}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\input{tables/sample.tex}}
+\tabnote{Weighted with the full-sample AHS weights; income relative to the poverty threshold. $^{a}$Average of the 2011 and 2015 weighted totals.}
+\end{table}
+
+\subsection{Triggers and asthma}
+Five core triggers were asked of all occupied units in both years and form the primary family: signs of cockroaches and of mice or rats in the past 12 months, mold covering at least the area of a letter-size sheet, and water leaks from outside and from inside the home in the past 12 months. Three further exposures come from the Healthy Homes module, asked of all units in 2011 and of split-sample group 2 in 2015: musty smell at least monthly, tobacco smoked inside the home, and tobacco smoke entering from elsewhere in or around the building (asked where no one smoked inside). The trigger count sums the five core triggers. Child asthma is a report that a doctor or other health professional ever said a child aged 5 to 17 in the household had asthma (\nChild{} households); among those, we analyse an emergency-room or urgent-care visit for asthma (\nEd{} households). Appendix~A gives the source items and codes.
+
+\subsection{Property--tract linkage}
+From AHCP v1.0 we take every property listed in HUD's latest score file whose latest inspection is dated 1 January 2022 or later, has an assigned 2020 census tract and a geocode that is not a ZIP-code centroid. The outcome is the PLACES 2025 tract estimate of the crude prevalence of current asthma among adults, a model-based estimate from the 2023 Behavioral Risk Factor Surveillance System~\cite{greenlund2022}. PLACES has no 2023-based estimates for Kentucky and Pennsylvania, which removes \dropPAKY{} properties. Tract covariates come from the CDC/ATSDR Social Vulnerability Index 2022~\cite{flanagan2011}. The analysis sample contains \nProp{} properties (\nPropMF{} multifamily, \nPropPH{} public housing) in \nTract{} tracts and \nCounty{} counties; \nBandFail{} failed their latest inspection.
+
+\section{Methods}
+\subsection{Estimands}
+For each exposure $Y$ we estimate the weighted linear probability model
+\begin{equation}
+Y_i = \beta_0 + \beta_1 \mathit{Proj}_i + \beta_2 \mathit{Vouch}_i + \mathbf{x}_i'\boldsymbol{\gamma} + \varepsilon_i,
+\end{equation}
+where $\beta_1$ and $\beta_2$ are adjusted prevalence differences relative to unassisted renters. The covariates $\mathbf{x}_i$ are survey year, income relative to poverty (five bands), householder race and Hispanic origin (five groups), householder age (four bands), number of children (0/1/2/3+), household size, building size (six bands), year built (four bands) and census division. Adjusted estimates compare assisted renters with unassisted renters of similar income, household composition and building type; unadjusted estimates (year only) describe what assisted renters face. Both are reported; the adjusted estimates are confirmatory.
+
+For child asthma we fit the same model, then add the trigger count; for emergency or urgent care among households with a child with asthma, we compare the assistance coefficients with and without the trigger count.
+
+\subsection{Survey inference}
+Core items use the full-sample weights; Healthy Homes items use the 2015 split-sample weight. Variances use the 160 replicate weights published with each file, with Fay's balanced repeated replication~\cite{judkins1990},
+\begin{equation}
+\widehat{\mathrm{Var}}(\hat\beta) = \frac{4}{160}\sum_{r=1}^{160}\left(\hat\beta_{(r)} - \hat\beta\right)^2,
+\end{equation}
+where $\hat\beta_{(r)}$ is the estimate refitted with replicate weight $r$. Pooled estimates use replicate $r$ of both years.
+
+\subsection{Property-level model}
+For property $j$ in tract $t$ and county $c$,
+\begin{equation}
+A_{t} = \delta\,\mathit{Fail}_j + \theta_1 \mathit{NSPIRE}_j + \theta_2 \mathit{PH}_j + \alpha_c + u_j,
+\end{equation}
+where $A_t$ is the tract's adult asthma prevalence, $\mathit{Fail}_j$ indicates a latest score below 60, and $\alpha_c$ are county fixed effects, so $\delta$ compares failing and passing properties in the same county. Standard errors are cluster-robust by tract. A further model adds tract poverty and minority share; others replace $\mathit{Fail}$ with the score per 10 points or with score bands.
+
+\subsection{Multiplicity, inference and validation}
+The two primary hypotheses are H1, five project-based versus unassisted differences, Holm-adjusted as one family~\cite{holm1979}, and H4, the single county fixed-effects estimate $\delta$. All tests are two-sided at $\alpha=0.05$. Voucher contrasts form a separate Holm family; further exposures and asthma outcomes are secondary. Before registration, the estimators reproduced standard weighted and cluster-robust regression to machine precision. On simulated null outcomes with the real weights they rejected at \simNull\%, and they recovered a planted 3-point effect as \simPlanted{} points with \simCover\% coverage. Minimum detectable differences for the core triggers were \mdeLo{} to \mdeHi{} points. Reporting follows STROBE~\cite{strobe2007}.
+
+\section{Results}
+\subsection{Exposure to asthma triggers}
+Before adjustment, project-based households reported more of every core trigger except outside leaks (Fig.~\ref{fig:prev}, Table~\ref{tab:trig}): cockroaches in \prevRoachP\% versus \prevRoachU\% of unassisted renter households, mice or rats in \prevRodentP\% versus \prevRodentU\%, and mold in \prevMoldP\% versus \prevMoldU\%.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figs/prevalence.pdf}
+\caption{Weighted prevalence of asthma triggers among renter households by HUD assistance status, AHS 2011 and 2015 pooled, with 95\% replicate-weight confidence intervals. The first five rows are the primary family; the last three come from the Healthy Homes module.}
+\label{fig:prev}
+\end{figure}
+
+\begin{table*}[t]
+\caption{Asthma Triggers by HUD Assistance Status: Prevalence and Adjusted Differences (Percentage Points)}
+\label{tab:trig}
+\centering\footnotesize
+\resizebox{\textwidth}{!}{\input{tables/triggers.tex}}
+\tabnote{Weighted linear probability models adjusted for survey year, income relative to poverty, householder race and ethnicity, householder age, number of children, household size, building size, year built and census division. 95\% CIs from 160 replicate weights (Fay's BRR, 4/160). Holm adjustment within each family of five core triggers; the further exposures report unadjusted $p$-values. Smoke from elsewhere is measured among households where no one smokes inside.}
+\end{table*}
+
+Adjustment shrinks but does not remove the cockroach difference. Compared with unassisted renters of similar income, composition and building, project-based households were \adjRoachP{} percentage points more likely to report cockroaches (95\% CI \adjRoachPLo{} to \adjRoachPHi; Holm $p$=\holmRoachP), a prevalence ratio of \prRoachP. This is the one primary hypothesis rejected after multiplicity adjustment. Excesses of mice or rats (\adjRodentP{} points, \adjRodentPLo{} to \adjRodentPHi) and mold (\adjMoldP, \adjMoldPLo{} to \adjMoldPHi) and a deficit of outside leaks (\adjLeakOutP, \adjLeakOutPLo{} to \adjLeakOutPHi) had unadjusted $p$-values below 0.05 but Holm $p$-values of \holmRodentP, \holmMoldP{} and \holmLeakOutP. Inside leaks did not differ (\adjLeakInP). Project-based households averaged \meanCountP{} core triggers against \meanCountU{} for unassisted renters, an adjusted difference of \adjCountP{} (\adjCountPLo{} to \adjCountPHi).
+
+Voucher households were indistinguishable from unassisted renters on all five core triggers once characteristics were adjusted (Fig.~\ref{fig:diff}b); the largest adjusted difference in magnitude was \adjRoachV{} points for cockroaches, and the smallest Holm $p$-value was \holmMinV.
+
+Smoke differed for both groups. Tobacco was smoked inside \prevSmokeInP\% of project-based and \prevSmokeInV\% of voucher homes, against \prevSmokeInU\% of unassisted homes; adjusted differences were \adjSmokeInP{} (\adjSmokeInPLo{} to \adjSmokeInPHi) and \adjSmokeInV{} (\adjSmokeInVLo{} to \adjSmokeInVHi). Among homes where no one smoked, smoke entering from elsewhere in the building was \adjIncursionP{} points more common in project-based (\adjIncursionPLo{} to \adjIncursionPHi) and \adjIncursionV{} in voucher households (\adjIncursionVLo{} to \adjIncursionVHi). Musty smells did not differ.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\textwidth]{figs/differences.pdf}
+\caption{Adjusted differences in exposure and child asthma relative to unassisted renters, with 95\% replicate-weight confidence intervals. Filled markers: primary core triggers. Open markers: secondary exposures and child asthma (households with a child aged 5--17).}
+\label{fig:diff}
+\end{figure*}
+
+\subsection{Child asthma}
+Among households with children aged 5 to 17, any child with diagnosed asthma was reported in \prevChildAsthmaU\% of unassisted, \prevChildAsthmaP\% of project-based and \prevChildAsthmaV\% of voucher households (Table~\ref{tab:asthma}). After adjustment, the voucher difference was \adjChildAsthmaV{} points (\adjChildAsthmaVLo{} to \adjChildAsthmaVHi) and the project-based difference \adjChildAsthmaP{} (\adjChildAsthmaPLo{} to \adjChildAsthmaPHi; $p$=\adjChildAsthmaPp).
+
+Child asthma rose steadily with the number of triggers in the home, from about 20\% with none to about 35\% with three or more (Fig.~\ref{fig:count}). In the adjusted model, each additional core trigger was associated with \trigChild{} points higher prevalence (\trigChildLo{} to \trigChildHi). Adding the trigger count barely changed the assistance coefficients (voucher \childTrigAdjV, project-based \childTrigAdjP), because triggers differ little between voucher and unassisted homes.
+
+Among households with a child with asthma, emergency or urgent care did not differ by assistance status (project-based \adjEdP, \adjEdPLo{} to \adjEdPHi; voucher \adjEdV, \adjEdVLo{} to \adjEdVHi); the intervals are wide, as the design analysis anticipated. Each additional trigger was associated with \trigEd{} points more emergency or urgent care (\trigEdLo{} to \trigEdHi).
+
+\begin{table}[t]
+\caption{Child Asthma and Asthma Emergency or Urgent Care by Assistance Status}
+\label{tab:asthma}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\input{tables/asthma.tex}}
+\tabnote{Households with a child aged 5--17; Healthy Homes weights (2015 split sample 2). Adjusted as in Table~\ref{tab:trig}. $^{b}$Among households with a child with diagnosed asthma.}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figs/child_asthma_triggers.pdf}
+\caption{Weighted prevalence of child asthma by the number of core triggers reported in the home (households with a child aged 5--17), with 95\% replicate-weight confidence intervals. Descriptive; the adjusted slope is reported in Table~\ref{tab:asthma}.}
+\label{fig:count}
+\end{figure}
+
+\subsection{Failing properties and tract asthma}
+Tract adult asthma prevalence averaged \meanAsthFail\% around failing properties and \meanAsthPass\% around passing ones. Within counties, failing properties were in tracts with \plBtwo{} percentage points higher prevalence (95\% CI \plBtwoLo{} to \plBtwoHi; $p$\,\plBtwop), the registered primary estimate for H4 (Table~\ref{tab:place}). The association is graded across the whole score range: relative to properties scoring 90 to 100, tract prevalence was higher by \bandEighty{} points for scores of 80 to 89, \bandSixty{} for 60 to 79 and \bandFail{} for failing scores (Fig.~\ref{fig:place}a), and tract prevalence changed by \plCont{} points for each 10-point increase in score. \topqFail\% of failing properties, but \topqNinety\% of those scoring 90 or above, were in the top fifth of tracts by asthma prevalence (Fig.~\ref{fig:place}b).
+
+Adding tract poverty and minority share reduced the failing-property difference to \plBthree{} points (\plBthreeLo{} to \plBthreeHi), still distinguishable from zero. The primary estimate was unchanged with county-clustered errors (\plRobCounty), rooftop-quality geocodes only (\plRobRoof) and NSPIRE inspections only (\plRobNspire), and larger when properties were weighted by units (\plRobUnits).
+
+\begin{table}[t]
+\caption{Tract Adult Asthma Prevalence (Percentage Points) and the Latest HUD Inspection Score}
+\label{tab:place}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\input{tables/place.tex}}
+\tabnote{OLS of PLACES 2025 tract crude prevalence of current asthma among adults on an indicator for a latest score below 60, protocol (NSPIRE/UPCS) and program (multifamily/public housing). County fixed effects except in the unadjusted row. Standard errors clustered by tract unless noted. Top quintile defined over sample tracts (cutoff \topqCut\%).}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\textwidth]{figs/place_bands.pdf}
+\caption{(a) Difference in tract adult asthma prevalence by the property's latest HUD inspection score, relative to scores of 90--100, with county fixed effects, protocol and program controls and tract-clustered 95\% CIs. (b) Share of properties located in the top quintile of tract asthma prevalence (20\% would indicate no concentration).}
+\label{fig:place}
+\end{figure*}
+
+\subsection{Robustness}
+Table~\ref{tab:robust} repeats the primary contrast by survey year, among multifamily buildings only and as prevalence ratios. The cockroach excess appears in both years (\yrRoachEleven{} points in 2011, \yrRoachFifteen{} in 2015) and as a prevalence ratio of \prRoachP{} (\prRoachPLo{} to \prRoachPHi). Restricted to buildings with five or more units, the cockroach difference shrinks to \mfRoach{} points (\mfRoachLo{} to \mfRoachHi) while the rodent difference persists (\mfRodent, \mfRodentLo{} to \mfRodentHi), which suggests that part of the cockroach excess reflects the concentration of project-based housing in large buildings beyond what the building-size covariate captures.
+
+\begin{table}[t]
+\caption{Project-Based vs Unassisted Renters: Robustness of Adjusted Differences}
+\label{tab:robust}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\input{tables/robust.tex}}
+\tabnote{Adjusted differences in percentage points; prevalence ratios from weighted Poisson models with the same covariates and replicate-weight intervals.}
+\end{table}
+
+\section{Discussion}
+Three findings stand out. First, households in HUD project-based housing live with more cockroaches than unassisted renters of similar income and household composition, a difference that survives adjustment for building size, building age and region, although it is smaller and less precise within buildings of five or more units (Table~\ref{tab:robust}). Rodents and mold point the same way with weaker evidence, while outside leaks point the other way. Pests are the deficiency most plausibly shared across units in multifamily buildings, and the exposure most clearly linked to asthma morbidity~\cite{iom2000,rosenstreich1997}.
+
+Second, voucher households do not differ from unassisted renters in pests, mold or leaks, yet they report the most child asthma. Their trigger exposure therefore cannot explain their asthma burden. Voucher eligibility and selection---families with children, very low incomes, and possibly families who sought assistance because of a child's health---are more likely explanations, and the data cannot separate them. The higher prevalence among voucher households is a marker of need rather than evidence about the program.
+
+Third, condition and burden coincide in space. Within the same county, failing properties are in tracts where adult asthma is more common, and the relationship is graded across the score range. Much of the difference is shared with tract poverty and minority composition, which is expected: PLACES estimates are modelled partly from demographic composition~\cite{greenlund2022}, and poor housing condition and asthma share social determinants. The policy implication does not depend on the mechanism: HUD's worst-condition properties house residents in the communities with the highest asthma burden.
+
+Two implications follow. First, NSPIRE's treatment of pests, mold and moisture as health and safety deficiencies~\cite{fr2023nspire} addresses the exposures that differ most, and inspection results could be used to prioritize integrated pest management where tract asthma burden is high. Second, smoke exposure was higher in both assisted groups before the smoke-free rule for public housing~\cite{fr2016smoke}; the 2015 estimates provide a pre-rule baseline against which later AHS waves can be compared.
+
+\section{Limitations}
+\begin{enumerate}
+\item The design is cross-sectional and observational; differences by assistance status are associations, not effects of assistance.
+\item Triggers and asthma are reported by a household respondent, not inspected or clinically confirmed, and reporting may differ by group.
+\item The 2015 file combines public housing and project-based assistance, so the project-based group mixes programs; the 2011 split (Appendix~B) is exploratory.
+\item Assistance comes from address matching; unmatched assisted households would be classified as unassisted and bias contrasts toward zero.
+\item Asthma items cover children aged 5 to 17 only, and emergency care is analysed in a small sample.
+\item The property analysis is ecological: PLACES gives model-based adult estimates for whole tracts, not for residents of the properties, and excludes Kentucky and Pennsylvania.
+\item The two components cannot be linked at the household level, because the public AHS files contain no geography below broad regions.
+\end{enumerate}
+
+\section{Conclusion}
+HUD-assisted renters in project-based housing report more cockroaches, and assisted renters of both kinds more tobacco smoke, than comparable unassisted renters. Each additional trigger in the home is associated with more child asthma, and the HUD properties in the worst physical condition are located where adult asthma is most common. Inspection data already identify these properties; directing pest, moisture and smoke remediation to them is a concrete use of information HUD collects.
+
+\section*{Declarations}
+\runhead{Pre-registration and deviations.} The plan was registered before any outcome was examined (\url{https://\osfUrl}; doi:\osfDoi). One correction was made after the first confirmatory run: in the two models that add trigger count (child asthma, and emergency care), households with a missing trigger were not excluded, and the estimation helper silently dropped the trigger-count term. The models were rerun on complete cases, as the plan specifies; no other estimate changed. Both runs and the correction are in the repository history and \col{docs/DEVIATIONS.md}.
+\runhead{Data and code availability.} AHS public use files: U.S. Census Bureau. AHCP v1.0: doi:10.5281/zenodo.23200319 (CC BY 4.0). PLACES and SVI: CDC (public domain). Code, provenance log with file hashes, outputs and figures: \url{https://github.com/AYISHATUAMEEN/housing-asthma} (MIT).
+\runhead{Ethics.} Secondary analysis of public, de-identified data; not human subjects research (45 CFR 46.102). No ethics review was required.
+\runhead{Funding and competing interests.} None.
+\runhead{Use of AI tools.} An AI assistant (Claude, Anthropic) was used to write analysis code and draft text under the author's direction; the author is responsible for the design, verified the results against the outputs and takes responsibility for the content.
+\runhead{Author contributions (CRediT).} A.A.: conceptualization, methodology, software, validation, formal analysis, data curation, writing.
+
+\begin{thebibliography}{99}\footnotesize
+\bibitem{iom2000} Institute of Medicine, \emph{Clearing the Air: Asthma and Indoor Air Exposures}. Washington, DC: National Academy Press, 2000.
+\bibitem{iom2004} Institute of Medicine, \emph{Damp Indoor Spaces and Health}. Washington, DC: National Academies Press, 2004.
+\bibitem{rosenstreich1997} D.~L. Rosenstreich \emph{et al.}, ``The role of cockroach allergy and exposure to cockroach allergen in causing morbidity among inner-city children with asthma,'' \emph{N. Engl. J. Med.}, vol.~336, no.~19, pp.~1356--1363, 1997.
+\bibitem{fisk2007} W.~J. Fisk, Q.~Lei-Gomez, and M.~J. Mendell, ``Meta-analyses of the associations of respiratory health effects with dampness and mold in homes,'' \emph{Indoor Air}, vol.~17, no.~4, pp.~284--296, 2007.
+\bibitem{krieger2002} J.~Krieger and D.~L. Higgins, ``Housing and health: Time again for public health action,'' \emph{Am. J. Public Health}, vol.~92, no.~5, pp.~758--768, 2002.
+\bibitem{eggers2019} F.~J. Eggers, \emph{Characteristics of HUD-Assisted Renters and Their Units in 2015}. Washington, DC: U.S. Dept. of Housing and Urban Development, Office of Policy Development and Research, 2019 (posted 2020).
+\bibitem{fr2016smoke} U.S. Dept. of Housing and Urban Development, ``Instituting Smoke-Free Public Housing,'' Final rule, \emph{Federal Register}, vol.~81, p.~87430, Dec.~5, 2016.
+\bibitem{censusoversample} U.S. Census Bureau and U.S. Dept. of Housing and Urban Development, ``HUD-Assisted Renter Oversample: 2011 and 2013'' and ``HUD-Assisted Renter Oversample: 2015 and Beyond,'' American Housing Survey technical documentation.
+\bibitem{ahcp} A.~Ameen, ``Assisted Housing Condition Panel (AHCP) v1.0: Harmonized HUD public housing and multifamily physical inspection scores, 2000--2026,'' Zenodo, 2026, doi:10.5281/zenodo.23200319.
+\bibitem{greenlund2022} K.~J. Greenlund \emph{et al.}, ``PLACES: Local data for better health,'' \emph{Prev. Chronic Dis.}, vol.~19, E31, 2022, doi:10.5888/pcd19.210459.
+\bibitem{osfplan} A.~Ameen, ``Deficiencies and residents' health,'' OSF Registries, Secondary Data Preregistration, Dec.~30, 2026, doi:10.17605/OSF.IO/AM69U.
+\bibitem{hughes2017} H.~K. Hughes, E.~C. Matsui, M.~M. Tschudy, C.~E. Pollack, and C.~A. Keet, ``Pediatric asthma health disparities: Race, hardship, housing, and asthma in a national survey,'' \emph{Acad. Pediatr.}, vol.~17, no.~2, pp.~127--134, 2017.
+\bibitem{helms2021} V.~E. Helms Garrison, J.~Bachand, and P.~J. Ashley, ``Musty smells, mold, and moisture in the U.S. housing stock: Results from two national surveys,'' \emph{Cityscape}, vol.~23, no.~1, pp.~223--236, 2021.
+\bibitem{digenis2008} E.~C. Digenis-Bury, D.~R. Brooks, L.~Chen, M.~Ostrem, and C.~R. Horsburgh, ``Use of a population-based survey to describe the health of Boston public housing residents,'' \emph{Am. J. Public Health}, vol.~98, no.~1, pp.~85--91, 2008.
+\bibitem{fenelon2017} A.~Fenelon \emph{et al.}, ``Housing assistance programs and adult health in the United States,'' \emph{Am. J. Public Health}, vol.~107, no.~4, pp.~571--578, 2017.
+\bibitem{simon2017} A.~E. Simon, A.~Fenelon, V.~Helms, P.~C. Lloyd, and L.~M. Rossen, ``HUD housing assistance associated with lower uninsurance rates and unmet medical need,'' \emph{Health Aff.}, vol.~36, no.~6, pp.~1016--1023, 2017.
+\bibitem{keet2015} C.~A. Keet, M.~C. McCormack, C.~E. Pollack, R.~D. Peng, E.~McGowan, and E.~C. Matsui, ``Neighborhood poverty, urban residence, race/ethnicity, and asthma: Rethinking the inner-city asthma epidemic,'' \emph{J. Allergy Clin. Immunol.}, vol.~135, no.~3, pp.~655--662, 2015.
+\bibitem{fr2023nspire} U.S. Dept. of Housing and Urban Development, ``Economic Growth Regulatory Relief and Consumer Protection Act: Implementation of National Standards for the Physical Inspection of Real Estate (NSPIRE),'' Final rule, \emph{Federal Register}, vol.~88, p.~30442, May~11, 2023.
+\bibitem{ameen2026rd} A.~Ameen, ``Do inspection thresholds improve housing conditions? Regression discontinuity evidence from HUD's physical inspection schedule,'' Working paper, Zenodo, 2026, doi:10.5281/zenodo.25262211.
+\bibitem{flanagan2011} B.~E. Flanagan, E.~W. Gregory, E.~J. Hallisey, J.~L. Heitgerd, and B.~Lewis, ``A social vulnerability index for disaster management,'' \emph{J. Homel. Secur. Emerg. Manag.}, vol.~8, no.~1, 2011.
+\bibitem{judkins1990} D.~R. Judkins, ``Fay's method for variance estimation,'' \emph{J. Off. Stat.}, vol.~6, no.~3, pp.~223--239, 1990.
+\bibitem{holm1979} S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Stat.}, vol.~6, no.~2, pp.~65--70, 1979.
+\bibitem{strobe2007} E.~von Elm \emph{et al.}, ``The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: Guidelines for reporting observational studies,'' \emph{Lancet}, vol.~370, pp.~1453--1457, 2007.
+\end{thebibliography}
+
+\clearpage
+\onecolumn
+\begin{center}\textsc{Appendix: Variable Harmonization and Exploratory Results}\end{center}
+
+\appsection{A}{AHS Source Items}
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Measure & 2011 national PUF & 2015 national PUF \\
+\midrule
+HUD project-based & HUDADMIN = 1 (public housing) or 3 (privately owned subsidized) & HUDSUB = 1 (public housing or project-based) \\
+Housing Choice Voucher & HUDADMIN = 2 & HUDSUB = 2 \\
+Unassisted (reference) & HUDADMIN = 4 & HUDSUB = 3 \\
+Cockroaches, 12 months & M12ROACH = 1 vs EROACH = 2 or M12ROACH = 2 & ROACH 1--4 vs 5 \\
+Mice or rats, 12 months & M12ROD = 1 vs EVROD = 2 or M12ROD = 2 & RODENT 1--4 vs 5 \\
+Mold $\geq$ letter size & MOLD 1 vs 2 & any MOLDKITCH, MOLDBATH, MOLDBEDRM, MOLDBASEM, MOLDLROOM, MOLDOTHER = 1 \\
+Water leak from outside & LEAK 1 vs 2 & LEAKO 1 vs 2 \\
+Water leak from inside & ILEAK 1 vs 2 & LEAKI 1 vs 2 \\
+Musty smell, at least monthly & MUST 1--3 vs 4--5 & MUST 1--3 vs 4--5 (split sample 2) \\
+Tobacco smoked inside & SMKR 1 vs 2 & SMKR 1--4 vs 5 (split sample 2) \\
+Smoke from elsewhere & SECSMK 1--4 vs 5, no indoor smoking & same (split sample 2) \\
+Child asthma (5--17) & ASTHMA 1 vs 2 & ASTHMA 1 vs 2 (split sample 2) \\
+ED or urgent care & ASTHEMR 1 vs 2 & ASTHEMR 1 vs 2 (split sample 2) \\
+Weights & WGT90GEO; REPWGT1--160 & WEIGHT, REPWEIGHT1--160 (core); SP2WEIGHT, SP2REPWGT1--160 (module) \\
+\bottomrule
+\end{tabular}\end{center}
+
+\appsection{B}{Exploratory: Public Housing vs Privately Owned Project-Based Housing, 2011}
+\begin{center}\footnotesize\input{tables/explore2011.tex}\end{center}
+\tabnote{2011 households in HUD project-based housing only; adjusted differences in percentage points (public housing minus privately owned project-based), same covariates except survey year. Not pre-specified as a hypothesis.}
+
+\end{document}
