@@ -1,0 +1,16 @@
+{
+ "wls_max_abs_diff": 7.771561172376096e-16,
+ "fe_cluster": {
+  "b_mine": 0.4893563188056248,
+  "b_sm": 0.4893563188056247,
+  "se_mine": 0.029278239988982126,
+  "se_sm": 0.029278239988982206
+ },
+ "holm_max_abs_diff": 0.0,
+ "null_rejection_rate": 0.06666666666666667,
+ "null_sims": 75,
+ "planted_effect": 0.03,
+ "planted_mean_estimate": 0.030677157969559634,
+ "planted_coverage": 0.96,
+ "note": "Null and planted outcomes are Bernoulli draws independent of the survey design, so replicate SEs are expected to be conservative relative to simple random sampling; the check is that rejection is not inflated and the effect is unbiased."
+}

@@ -1,0 +1,61 @@
+{
+ "ahcp_properties": 65337,
+ "sample_steps": [
+  [
+   "in latest HUD score file",
+   34922
+  ],
+  [
+   "latest inspection on/after 2022-01-01",
+   33636
+  ],
+  [
+   "score present",
+   33636
+  ],
+  [
+   "tract assigned",
+   33634
+  ],
+  [
+   "geocode not ZIP centroid (location_quality != T)",
+   32898
+  ],
+  [
+   "PLACES current-asthma estimate present",
+   30489
+  ]
+ ],
+ "matched_places": 30489,
+ "matched_svi": 32024,
+ "no_places_estimate_by_state": {
+  "PA": 1389,
+  "KY": 666,
+  "PR": 332,
+  "VI": 10,
+  "GU": 3,
+  "NY": 3,
+  "MP": 3,
+  "MA": 1,
+  "CA": 1,
+  "VA": 1
+ },
+ "properties": 30489,
+ "tracts": 19671,
+ "counties": 2548,
+ "by_program": {
+  "MF": 25626,
+  "PH": 4863
+ },
+ "by_protocol": {
+  "NSPIRE": 24730,
+  "UPCS": 5759
+ },
+ "by_score_band": {
+  "90-100": 19664,
+  "80-89": 6905,
+  "60-79": 2652,
+  "<60": 1268
+ },
+ "svi_missing_share": 0.0171
+}

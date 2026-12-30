@@ -1,0 +1,60 @@
+{
+ "2011": {
+  "housing_units_in_puf": 61003,
+  "occupied_renter_households": 20544,
+  "group_counts_unweighted": {
+   "unassisted": 14520,
+   "project": 4965,
+   "voucher": 1059
+  },
+  "weighted_renter_households": 36824267,
+  "weighted_by_group": {
+   "project": 2241566,
+   "unassisted": 32359808,
+   "voucher": 2222893
+  },
+  "item_nonresponse_share": {
+   "roach": 0.0,
+   "rodent": 0.0,
+   "mold": 0.0152,
+   "leak_out": 0.0089,
+   "leak_in": 0.0091,
+   "musty": 0.0147,
+   "smoke_inside": 0.0156,
+   "smoke_incursion": 0.2146
+  },
+  "hh_module_sample_n": 20544,
+  "child_asthma_universe_n": 5130,
+  "asthma_ed_universe_n": 1204,
+  "n_child_5_17_gt0": 5641
+ },
+ "2015": {
+  "housing_units_in_puf": 69493,
+  "occupied_renter_households": 24223,
+  "group_counts_unweighted": {
+   "unassisted": 18956,
+   "voucher": 2848,
+   "project": 2419
+  },
+  "weighted_renter_households": 41852279,
+  "weighted_by_group": {
+   "project": 2287169,
+   "unassisted": 37464466,
+   "voucher": 2100644
+  },
+  "item_nonresponse_share": {
+   "roach": 0.0,
+   "rodent": 0.0,
+   "mold": 0.0089,
+   "leak_out": 0.0079,
+   "leak_in": 0.0077,
+   "musty": 0.0149,
+   "smoke_inside": 0.0172,
+   "smoke_incursion": 0.1539
+  },
+  "hh_module_sample_n": 11884,
+  "child_asthma_universe_n": 3125,
+  "asthma_ed_universe_n": 714,
+  "n_child_5_17_gt0": 6643
+ }
+}

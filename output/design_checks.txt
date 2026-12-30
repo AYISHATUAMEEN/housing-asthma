@@ -1,0 +1,19 @@
+Design checks (no real outcomes used)
+
+AHS 2011: 20544 renter households; groups {'unassisted': 14520, 'project': 4965, 'voucher': 1059}; weighted HUD project-based 2,241,566, voucher 2,222,893; Healthy Homes module n=20544; child-asthma universe n=5130
+AHS 2015: 24223 renter households; groups {'unassisted': 18956, 'voucher': 2848, 'project': 2419}; weighted HUD project-based 2,287,169, voucher 2,100,644; Healthy Homes module n=11884; child-asthma universe n=3125
+Place sample: 30489 properties, 19671 tracts, 2548 counties; score bands {'90-100': 19664, '80-89': 6905, '60-79': 2652, '<60': 1268}
+
+MDE, percentage points (project / voucher vs unassisted, adjusted):
+  roach             2.42 /  2.85   n=44767
+  rodent            1.68 /  2.02   n=44767
+  mold              1.71 /  1.56   n=44239
+  leak_out          1.79 /  1.92   n=44394
+  leak_in           1.88 /  2.22   n=44393
+  musty             2.15 /  1.80   n=31950
+  smoke_inside      3.25 /  2.83   n=31903
+  smoke_incursion   3.32 /  2.97   n=25570
+  child_asthma      5.87 /  5.74   n=8254
+  asthma_ed        31.74 / 28.01   n=315
+  asthma_ed_rescaled 12.90 / 11.40   n=1918
+MDE place, fail vs pass, tract asthma: 0.118 pp

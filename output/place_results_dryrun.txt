@@ -1,0 +1,6 @@
+Place analysis (dryrun): n=30489 properties, 19671 tracts, 2548 counties
+Mean tract asthma: fail 11.04 vs pass 11.01
+B1 unadjusted fail: +0.031 (0.042)
+B2 county FE fail: +0.020 (0.042) p=0.628
+B3 + SVI fail: +0.019 (0.043)
+per 10 score points: +0.002 (0.007)

@@ -1,0 +1,9 @@
+data/raw/ahs2011/
+data/raw/ahs2015/
+data/raw/labels/
+data/raw/*.zip
+data/raw/*.csv
+data/raw/*.pdf
+data/processed/*.parquet
+__pycache__/
+*.pyc

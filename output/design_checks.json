@@ -1,0 +1,182 @@
+{
+ "ahs_build": {
+  "2011": {
+   "housing_units_in_puf": 61003,
+   "occupied_renter_households": 20544,
+   "group_counts_unweighted": {
+    "unassisted": 14520,
+    "project": 4965,
+    "voucher": 1059
+   },
+   "weighted_renter_households": 36824267,
+   "weighted_by_group": {
+    "project": 2241566,
+    "unassisted": 32359808,
+    "voucher": 2222893
+   },
+   "item_nonresponse_share": {
+    "roach": 0.0,
+    "rodent": 0.0,
+    "mold": 0.0152,
+    "leak_out": 0.0089,
+    "leak_in": 0.0091,
+    "musty": 0.0147,
+    "smoke_inside": 0.0156,
+    "smoke_incursion": 0.2146
+   },
+   "hh_module_sample_n": 20544,
+   "child_asthma_universe_n": 5130,
+   "asthma_ed_universe_n": 1204,
+   "n_child_5_17_gt0": 5641
+  },
+  "2015": {
+   "housing_units_in_puf": 69493,
+   "occupied_renter_households": 24223,
+   "group_counts_unweighted": {
+    "unassisted": 18956,
+    "voucher": 2848,
+    "project": 2419
+   },
+   "weighted_renter_households": 41852279,
+   "weighted_by_group": {
+    "project": 2287169,
+    "unassisted": 37464466,
+    "voucher": 2100644
+   },
+   "item_nonresponse_share": {
+    "roach": 0.0,
+    "rodent": 0.0,
+    "mold": 0.0089,
+    "leak_out": 0.0079,
+    "leak_in": 0.0077,
+    "musty": 0.0149,
+    "smoke_inside": 0.0172,
+    "smoke_incursion": 0.1539
+   },
+   "hh_module_sample_n": 11884,
+   "child_asthma_universe_n": 3125,
+   "asthma_ed_universe_n": 714,
+   "n_child_5_17_gt0": 6643
+  }
+ },
+ "place_build": {
+  "ahcp_properties": 65337,
+  "sample_steps": [
+   [
+    "in latest HUD score file",
+    34922
+   ],
+   [
+    "latest inspection on/after 2022-01-01",
+    33636
+   ],
+   [
+    "score present",
+    33636
+   ],
+   [
+    "tract assigned",
+    33634
+   ],
+   [
+    "geocode not ZIP centroid (location_quality != T)",
+    32898
+   ],
+   [
+    "PLACES current-asthma estimate present",
+    30489
+   ]
+  ],
+  "matched_places": 30489,
+  "matched_svi": 32024,
+  "no_places_estimate_by_state": {
+   "PA": 1389,
+   "KY": 666,
+   "PR": 332,
+   "VI": 10,
+   "GU": 3,
+   "NY": 3,
+   "MP": 3,
+   "MA": 1,
+   "CA": 1,
+   "VA": 1
+  },
+  "properties": 30489,
+  "tracts": 19671,
+  "counties": 2548,
+  "by_program": {
+   "MF": 25626,
+   "PH": 4863
+  },
+  "by_protocol": {
+   "NSPIRE": 24730,
+   "UPCS": 5759
+  },
+  "by_score_band": {
+   "90-100": 19664,
+   "80-89": 6905,
+   "60-79": 2652,
+   "<60": 1268
+  },
+  "svi_missing_share": 0.0171
+ },
+ "mde_pp": {
+  "roach": {
+   "project": 2.42,
+   "voucher": 2.85,
+   "n": 44767
+  },
+  "rodent": {
+   "project": 1.68,
+   "voucher": 2.02,
+   "n": 44767
+  },
+  "mold": {
+   "project": 1.71,
+   "voucher": 1.56,
+   "n": 44239
+  },
+  "leak_out": {
+   "project": 1.79,
+   "voucher": 1.92,
+   "n": 44394
+  },
+  "leak_in": {
+   "project": 1.88,
+   "voucher": 2.22,
+   "n": 44393
+  },
+  "musty": {
+   "project": 2.15,
+   "voucher": 1.8,
+   "n": 31950
+  },
+  "smoke_inside": {
+   "project": 3.25,
+   "voucher": 2.83,
+   "n": 31903
+  },
+  "smoke_incursion": {
+   "project": 3.32,
+   "voucher": 2.97,
+   "n": 25570
+  },
+  "child_asthma": {
+   "project": 5.87,
+   "voucher": 5.74,
+   "n": 8254
+  },
+  "asthma_ed": {
+   "project": 31.74,
+   "voucher": 28.01,
+   "n": 315
+  },
+  "asthma_ed_rescaled": {
+   "project": 12.9,
+   "voucher": 11.4,
+   "n": 1918
+  }
+ },
+ "mde_place_fail_pp": 0.118,
+ "mde_place_note": "From shuffled tract outcomes; within-county residual variance of the real outcome is smaller, so the real MDE is likely smaller."
+}
