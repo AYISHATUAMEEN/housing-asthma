@@ -20,6 +20,8 @@ def design(df, terms, base=None):
         else:
             cols.append(s.to_numpy(float)); names.append(t)
     X = np.column_stack(cols)
+    if np.isnan(X).any():
+        raise ValueError("missing values in model terms: " + ", ".join(n for n, c in zip(names, X.T) if np.isnan(c).any()))
     keep = X.std(axis=0) > 0
     keep[0] = True
     return X[:, keep], [n for n, k in zip(names, keep) if k]
@@ -34,6 +36,8 @@ def lpm_rep(df, y, terms, wcol, repcols, base=None, report=None):
     """Weighted LPM; replicate-weight SEs (var = 4/160 * sum (b_r - b)^2). Returns dict of {coef: (b, se, z, p)} for report terms."""
     d = df[df[wcol] > 0]
     d = d[d[y].notna()]
+    num = [t for t in terms if pd.api.types.is_numeric_dtype(d[t])]
+    d = d.dropna(subset=num)  # complete cases on numeric predictors (e.g. trigger count)
     X, names = design(d, terms, base)
     yy = d[y].to_numpy(float); w = d[wcol].to_numpy(float)
     b = wls(X, yy, w)
@@ -124,6 +128,7 @@ def wpoisson(X, y, w, iters=50):
 def poisson_rep(df, y, terms, wcol, repcols, base=None, report=None):
     """Adjusted prevalence ratios (exp of Poisson coefficients) with replicate-weight SEs on the log scale."""
     d = df[(df[wcol] > 0) & df[y].notna()]
+    d = d.dropna(subset=[t for t in terms if pd.api.types.is_numeric_dtype(d[t])])
     X, names = design(d, terms, base)
     yy = d[y].to_numpy(float); w = d[wcol].to_numpy(float)
     b = wpoisson(X, yy, w)

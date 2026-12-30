@@ -1,0 +1,6 @@
+Place analysis (confirmatory): n=30489 properties, 19671 tracts, 2548 counties
+Mean tract asthma: fail 11.74 vs pass 11.15
+B1 unadjusted fail: +0.595 (0.050)
+B2 county FE fail: +0.343 (0.037) p=0.000
+B3 + SVI fail: +0.094 (0.023)
+per 10 score points: -0.097 (0.006)
