@@ -1,6 +1,6 @@
 # Housing Deficiencies and Asthma among Assisted and Unassisted Renters
 
-**Status:** DRAFT. Pre-analysis plan written; awaiting OSF registration. Confirmatory scripts refuse real outcomes until `docs/REGISTRATION.json` exists.
+**Status:** DRAFT. Pre-analysis plan registered on OSF (https://osf.io/am69u, doi:10.17605/OSF.IO/AM69U, 30 December 2026); confirmatory analyses follow the registered plan.
 
 Pre-registered secondary analysis of the 2011 and 2015 American Housing Survey (AHS) Healthy Homes items and of HUD physical inspection scores linked to CDC PLACES tract asthma estimates. Author: Ayishatu Ameen (ORCID 0009-0009-9386-2526), Independent Researcher, Hartford, Connecticut.
 

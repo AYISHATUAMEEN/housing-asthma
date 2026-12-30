@@ -1,0 +1,12 @@
+{
+ "osf_url": "https://osf.io/am69u",
+ "doi": "10.17605/OSF.IO/AM69U",
+ "registered_on": "2026-12-30",
+ "date_registered_utc": "2026-12-30T07:17:19Z",
+ "template": "Secondary Data Preregistration",
+ "osf_title": "DEFICIENCIES AND RESIDENTS' HEALTH",
+ "public": true,
+ "verified": "OSF API /v2/registrations/am69u: public=true, revision_state=approved, pending_registration_approval=false (checked 2026-12-30)",
+ "plan_sha256": "e02f7cb79b6a7390ea9cc96e4b394e644d97bd967fc15bd8909bb0eae9213411",
+ "plan_commit": "8183f124f5a72451ceb4afc6d020940b7571f0b7"
+}
